@@ -1,0 +1,310 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; }
+  a { color: #9b6fd1; }
+  a:hover { color: #7f52b8; }
+  .dc-root {
+    font-family: "Noto Sans KR", system-ui, sans-serif;
+    color: #4a3527;
+    background: #fbf3e7;
+    background-image: radial-gradient(#efe0c8 1.5px, transparent 1.5px);
+    background-size: 18px 18px;
+    width: 1280px;
+    height: 800px;
+    position: relative;
+    overflow: hidden;
+    border: 3px solid #3a2a20;
+  }
+  .dc-desk-card {
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .dc-desk-card:hover {
+    transform: translateY(-3px);
+  }
+  .dc-pill-btn {
+    cursor: pointer;
+    font-family: "Noto Sans KR", sans-serif;
+    transition: transform 0.1s ease, box-shadow 0.1s ease;
+  }
+  .dc-pill-btn:hover { transform: translateY(-2px); }
+  .dc-pill-btn:active { transform: translateY(1px); box-shadow: 0 1px 0 #b8895a !important; }
+  .dc-close-btn:hover { transform: scale(1.08); }
+  @keyframes dc-pulse { 0%,100%{ opacity:1;} 50%{ opacity:0.35;} }
+  @keyframes dc-tickerIn { 0%{ opacity:0; transform: translateY(4px);} 100%{ opacity:1; transform: translateY(0);} }
+</style>
+</helmet>
+
+<div class="dc-root">
+
+  <!-- HUD -->
+  <div style="position:absolute; top:0; left:0; right:0; height:64px; background:linear-gradient(180deg,#ffefc4,#ffdca0); border-bottom:3px solid #3a2a20; display:flex; align-items:center; justify-content:space-between; padding:0 20px; z-index:20;">
+    <div style="display:flex; align-items:center; gap:10px;">
+      <div style="width:34px; height:34px; background:#e8a33d; border:2.5px solid #3a2a20; border-radius:8px; display:flex; align-items:center; justify-content:center;">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="7" height="7" fill="#fff8ec"/><rect x="14" y="3" width="7" height="7" fill="#fff8ec"/><rect x="3" y="14" width="7" height="7" fill="#fff8ec"/><rect x="14" y="14" width="7" height="7" fill="#fff8ec"/></svg>
+      </div>
+      <div style="font-family:'Jua',sans-serif; font-size:22px; letter-spacing:0.5px; color:#3a2a20;">PIXEL WORKS STUDIO</div>
+    </div>
+    <div style="display:flex; align-items:center; gap:10px;">
+      <div style="display:flex; align-items:center; gap:6px; background:#fff8ec; border:2px solid #3a2a20; border-radius:999px; padding:6px 14px; font-size:13px; font-weight:700;">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#3a2a20" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+        DAY {{day}}
+      </div>
+      <div style="display:flex; align-items:center; gap:6px; background:#fff8ec; border:2px solid #3a2a20; border-radius:999px; padding:6px 14px; font-size:13px; font-weight:700;">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#3a2a20" stroke-width="2"><circle cx="12" cy="12" r="8"/><path d="M12 8v8M9 10h4a2 2 0 010 4H9"/></svg>
+        예산 {{budget}}만원
+      </div>
+      <div style="display:flex; align-items:center; gap:6px; background:#fff8ec; border:2px solid #3a2a20; border-radius:999px; padding:6px 14px; font-size:13px; font-weight:700;">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#3a2a20" stroke-width="2"><path d="M12 21s-7-4.35-9.5-8.5C.8 8.6 2.5 5 6 5c2 0 3.5 1.2 6 4.2C14.5 6.2 16 5 18 5c3.5 0 5.2 3.6 3.5 7.5C19 16.65 12 21 12 21z"/></svg>
+        팀 사기 92%
+      </div>
+      <div style="display:flex; align-items:center; gap:6px; background:#3a2a20; color:#fff8ec; border-radius:999px; padding:6px 14px 6px 8px; font-size:13px; font-weight:700;">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="#ffce54"><path d="M3 8l4 3 5-6 5 6 4-3-2 10H5L3 8z"/></svg>
+        총괄 PD · YOU
+      </div>
+    </div>
+  </div>
+
+  <!-- Scene -->
+  <div style="position:absolute; top:64px; left:0; right:0; bottom:0; display:flex; flex-direction:column;">
+    <div style="flex:1; position:relative; background:
+        repeating-linear-gradient(45deg, #dcebe0 0, #dcebe0 26px, #cfe3d5 26px, #cfe3d5 52px),
+        repeating-linear-gradient(-45deg, transparent 0, transparent 51px, rgba(58,42,32,0.05) 51px, rgba(58,42,32,0.05) 52px);
+        overflow:auto; padding:34px 40px;">
+      <div style="display:flex; flex-wrap:wrap; gap:26px; max-width:1160px;">
+        <sc-for list="{{employees}}" as="emp" hint-placeholder-count="5">
+          <div class="dc-desk-card" style="{{emp.cardStyle}}" onClick="{{emp.select}}">
+            <!-- status chip -->
+            <div style="position:absolute; top:8px; right:8px; display:flex; align-items:center; gap:4px; background:#fff8ec; border:1.5px solid #3a2a20; border-radius:999px; padding:2px 8px; font-size:10px; font-weight:700;">
+              <div style="{{emp.statusDotStyle}}"></div>
+              {{emp.statusLabel}}
+            </div>
+
+            <!-- progress bar over head -->
+            <div style="width:100px; height:8px; background:#fff8ec; border:1.5px solid #3a2a20; border-radius:999px; margin:6px auto 4px; overflow:hidden;">
+              <div style="{{emp.progressFillStyle}}"></div>
+            </div>
+
+            <!-- sprite -->
+            <div style="display:flex; justify-content:center; height:60px; align-items:flex-end;">
+              <dc-import name="Character" hair-color="{{emp.hairColor}}" shirt-color="{{emp.shirtColor}}" skin-color="{{emp.skinColor}}" pixel-size="4" bob-delay="{{emp.bobDelay}}" working="{{emp.isWorking}}" hint-size="48px,56px"></dc-import>
+            </div>
+
+            <!-- desk -->
+            <div style="width:112px; height:26px; margin:-4px auto 0; background:linear-gradient(180deg,#c9986a,#a9764a); border:2.5px solid #3a2a20; border-radius:6px; position:relative;">
+              <div style="position:absolute; left:10px; top:-13px; width:26px; height:16px; background:#3a2a20; border-radius:2px;"></div>
+              <div style="position:absolute; left:12px; top:-11px; width:22px; height:12px; background:{{emp.roleColor}}; border-radius:1px;"></div>
+            </div>
+
+            <!-- nameplate -->
+            <div style="text-align:center; margin-top:8px; font-family:'Jua',sans-serif; font-size:14px; color:#3a2a20;">{{emp.label}} · {{emp.role}}</div>
+            <div style="text-align:center; font-size:11px; color:#8a7460; margin-top:2px; max-width:160px; margin-left:auto; margin-right:auto; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">{{emp.currentTask}}</div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+
+    <!-- ticker -->
+    <div style="height:54px; background:#fff8ec; border-top:3px solid #3a2a20; display:flex; align-items:center; gap:16px; padding:0 20px; overflow:hidden;">
+      <div style="font-family:'Jua',sans-serif; font-size:12px; background:#e8a33d; color:#fff8ec; border-radius:6px; padding:4px 10px; flex-shrink:0;">NEWS</div>
+      <div style="display:flex; flex-direction:column; gap:2px;">
+        <sc-for list="{{log}}" as="line" hint-placeholder-count="2">
+          <div style="font-size:12px; animation: dc-tickerIn 0.25s ease;">• {{line}}</div>
+        </sc-for>
+      </div>
+    </div>
+  </div>
+
+  <!-- backdrop -->
+  <sc-if value="{{panelOpen}}" hint-placeholder-val="{{false}}">
+    <div style="position:absolute; inset:0; top:64px; background:rgba(58,42,32,0.28); z-index:25;" onClick="{{closePanel}}"></div>
+  </sc-if>
+
+  <!-- side panel -->
+  <div style="{{panelStyle}}">
+    <sc-if value="{{selectedEmployee}}" hint-placeholder-val="{{true}}">
+      <div style="padding:20px;">
+        <div style="display:flex; justify-content:flex-end;">
+          <div class="dc-close-btn" style="cursor:pointer; width:26px; height:26px; border:2px solid #3a2a20; border-radius:6px; display:flex; align-items:center; justify-content:center; background:#fff8ec;" onClick="{{closePanel}}">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#3a2a20" stroke-width="2.5"><path d="M5 5l14 14M19 5L5 19"/></svg>
+          </div>
+        </div>
+
+        <div style="display:flex; flex-direction:column; align-items:center; margin-top:-10px;">
+          <div style="width:96px; height:96px; border-radius:14px; background:{{selectedEmployee.chipBg}}; border:2.5px solid #3a2a20; display:flex; align-items:flex-end; justify-content:center; padding-top:8px;">
+            <dc-import name="Character" hair-color="{{selectedEmployee.hairColor}}" shirt-color="{{selectedEmployee.shirtColor}}" skin-color="{{selectedEmployee.skinColor}}" pixel-size="7" bob-delay="0" working="{{selectedEmployee.isWorking}}" hint-size="84px,98px"></dc-import>
+          </div>
+          <div style="font-family:'Jua',sans-serif; font-size:20px; margin-top:10px; color:#3a2a20;">{{selectedEmployee.label}} · {{selectedEmployee.role}}</div>
+          <div style="display:flex; align-items:center; gap:4px; margin-top:4px; font-size:12px; font-weight:700; background:#fff8ec; border:1.5px solid #3a2a20; border-radius:999px; padding:2px 10px;">
+            <div style="{{selectedEmployee.statusDotStyle}}"></div>
+            {{selectedEmployee.statusLabel}}
+          </div>
+        </div>
+
+        <div style="margin-top:22px;">
+          <div style="font-family:'Jua',sans-serif; font-size:13px; color:#8a5a2a; margin-bottom:6px;">컨디션</div>
+          <div style="display:flex; gap:5px;">
+            <sc-for list="{{selectedEmployee.conditionPips}}" as="pip" hint-placeholder-count="5">
+              <div style="{{pip.style}}"></div>
+            </sc-for>
+          </div>
+        </div>
+
+        <div style="margin-top:16px; background:#fff8ec; border:2px solid #3a2a20; border-radius:10px; padding:10px 12px;">
+          <div style="font-size:11px; color:#8a7460; margin-bottom:4px;">현재 작업</div>
+          <div style="font-size:13px; font-weight:700; margin-bottom:6px;">{{selectedEmployee.currentTask}}</div>
+          <div style="height:8px; background:#f0e4d0; border:1.5px solid #3a2a20; border-radius:999px; overflow:hidden;">
+            <div style="{{selectedEmployee.progressFillStyle}}"></div>
+          </div>
+        </div>
+
+        <div style="margin-top:16px;">
+          <div style="font-family:'Jua',sans-serif; font-size:13px; color:#8a5a2a; margin-bottom:8px;">새 작업 배정</div>
+          <div style="display:flex; flex-direction:column; gap:8px;">
+            <sc-for list="{{selectedEmployee.taskOptions}}" as="opt" hint-placeholder-count="3">
+              <div class="dc-pill-btn" style="background:#e8a33d; color:#fff8ec; font-size:12px; font-weight:700; text-align:center; padding:9px 10px; border-radius:8px; border:2px solid #3a2a20; box-shadow:0 3px 0 #b8895a;" onClick="{{opt.assign}}">{{opt.label}}</div>
+            </sc-for>
+          </div>
+        </div>
+      </div>
+    </sc-if>
+  </div>
+
+</div>
+</x-dc>
+<script data-dc-script data-props='{
+  "day": {"editor":"int","default":14,"min":1,"max":999},
+  "budget": {"editor":"int","default":2400,"min":0,"max":99999}
+}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.roster = [
+      { id:"A", label:"A", role:"보조 PD", roleColor:"#e8a33d", chipBg:"#fce8c9",
+        hairColor:"#5b4636", shirtColor:"#e8a33d", skinColor:"#f4c9a0",
+        tasks:["일정 조율","기획서 검토","팀 미팅 준비"] },
+      { id:"B", label:"B", role:"UI/UX 담당", roleColor:"#9b6fd1", chipBg:"#ede3f8",
+        hairColor:"#6b3fa0", shirtColor:"#9b6fd1", skinColor:"#f4c9a0",
+        tasks:["메인 화면 와이어프레임","유저 플로우 정리","버튼 인터랙션 설계"] },
+      { id:"C", label:"C", role:"디자이너", roleColor:"#e87da0", chipBg:"#fbe1ea",
+        hairColor:"#c15a7a", shirtColor:"#f2a0bb", skinColor:"#f4c9a0",
+        tasks:["캐릭터 일러스트","UI 아이콘 제작","타이틀 로고 디자인"] },
+      { id:"D", label:"D", role:"백엔드 개발자", roleColor:"#5b93c4", chipBg:"#dceaf6",
+        hairColor:"#2f4f6f", shirtColor:"#6fa3c9", skinColor:"#f4c9a0",
+        tasks:["API 서버 구축","DB 스키마 설계","로그인 인증 구현"] },
+      { id:"E", label:"E", role:"프론트엔드 개발자", roleColor:"#5fae82", chipBg:"#e1f2e8",
+        hairColor:"#2f6f52", shirtColor:"#7ac9a0", skinColor:"#f4c9a0",
+        tasks:["대시보드 화면 구현","상태관리 연동","반응형 레이아웃 작업"] }
+    ];
+    this.state = {
+      selectedId: null,
+      panelOpen: false,
+      stats: {
+        A: { status:"working", currentTask:"팀 미팅 준비", progress:55, condition:4 },
+        B: { status:"working", currentTask:"유저 플로우 정리", progress:40, condition:3 },
+        C: { status:"idle", currentTask:"대기 중", progress:0, condition:5 },
+        D: { status:"working", currentTask:"API 서버 구축", progress:70, condition:4 },
+        E: { status:"working", currentTask:"대시보드 화면 구현", progress:35, condition:3 }
+      },
+      log: [
+        "D가 \"API 서버 구축\" 작업을 진행 중입니다.",
+        "C가 새로운 작업을 기다리고 있습니다."
+      ]
+    };
+  }
+
+  selectEmployee(id) {
+    this.setState({ selectedId: id, panelOpen: true });
+  }
+
+  closePanel() {
+    this.setState({ panelOpen: false });
+  }
+
+  assignTask(id, task) {
+    var stats = Object.assign({}, this.state.stats);
+    stats[id] = Object.assign({}, stats[id], { status:"working", currentTask: task, progress: 10 });
+    var meta = null;
+    for (var i=0;i<this.roster.length;i++){ if (this.roster[i].id === id) meta = this.roster[i]; }
+    var msg = meta.label + "(" + meta.role + ")에게 \"" + task + "\" 작업을 배정했습니다.";
+    var newLog = [msg].concat(this.state.log).slice(0,4);
+    this.setState({ stats: stats, log: newLog });
+  }
+
+  renderVals() {
+    var self = this;
+    var barColor = "#7cc98f";
+    var barTrack = "#f0e4d0";
+
+    var employees = this.roster.map(function(e){
+      var s = self.state.stats[e.id];
+      var working = s.status === "working";
+      var selected = self.state.selectedId === e.id;
+      return {
+        id: e.id, label: e.label, role: e.role, roleColor: e.roleColor,
+        hairColor: e.hairColor, shirtColor: e.shirtColor, skinColor: e.skinColor,
+        isWorking: working,
+        statusLabel: working ? "작업중" : "대기중",
+        statusDotStyle: "width:6px; height:6px; border-radius:999px; background:" + (working ? "#4caf6d" : "#b0a493") + ";" + (working ? " animation: dc-pulse 1.2s ease-in-out infinite;" : ""),
+        currentTask: s.currentTask,
+        progressFillStyle: "height:100%; width:" + s.progress + "%; background:" + barColor + "; border-radius:999px;",
+        bobDelay: (e.id.charCodeAt(0) % 5) * 0.3,
+        cardStyle: "position:relative; width:190px; background:#fff8ec; border:2.5px solid #3a2a20; border-radius:12px; padding:10px 8px 12px; box-shadow:" + (selected ? "0 0 0 3px #e8a33d, 0 4px 0 #d8c39a" : "0 4px 0 #d8c39a") + ";",
+        select: function(){ self.selectEmployee(e.id); }
+      };
+    });
+
+    var selectedRoster = null;
+    for (var i=0;i<this.roster.length;i++){ if (this.roster[i].id === this.state.selectedId) selectedRoster = this.roster[i]; }
+
+    var selectedEmployee = null;
+    if (selectedRoster) {
+      var st = this.state.stats[selectedRoster.id];
+      var working = st.status === "working";
+      selectedEmployee = {
+        label: selectedRoster.label, role: selectedRoster.role, chipBg: selectedRoster.chipBg,
+        hairColor: selectedRoster.hairColor, shirtColor: selectedRoster.shirtColor, skinColor: selectedRoster.skinColor,
+        isWorking: working,
+        statusLabel: working ? "작업중" : "대기중",
+        statusDotStyle: "width:6px; height:6px; border-radius:999px; background:" + (working ? "#4caf6d" : "#b0a493") + ";",
+        currentTask: st.currentTask,
+        progressFillStyle: "height:100%; width:" + st.progress + "%; background:" + barColor + "; border-radius:999px;",
+        conditionPips: [0,1,2,3,4].map(function(i){
+          var filled = i < st.condition;
+          return { style: "width:14px; height:14px; transform:rotate(45deg); border:2px solid #3a2a20; border-radius:3px; background:" + (filled ? "#e8607d" : "#f0e4d0") + ";" };
+        }),
+        taskOptions: selectedRoster.tasks.map(function(t){
+          return { label: t, assign: function(){ self.assignTask(selectedRoster.id, t); } };
+        })
+      };
+    }
+
+    var panelOpen = this.state.panelOpen && !!selectedEmployee;
+
+    var panelStyle = "position:absolute; top:64px; right:0; bottom:0; width:300px; background:#fdf6ea; border-left:3px solid #3a2a20; z-index:30; overflow-y:auto; transform:" + (panelOpen ? "translateX(0)" : "translateX(100%)") + "; transition: transform 0.28s ease;";
+
+    return {
+      day: this.props.day ?? 14,
+      budget: this.props.budget ?? 2400,
+      employees: employees,
+      selectedEmployee: selectedEmployee,
+      panelOpen: panelOpen,
+      panelStyle: panelStyle,
+      log: this.state.log,
+      closePanel: function(){ self.closePanel(); }
+    };
+  }
+}
+</script>
+</body>
+</html>

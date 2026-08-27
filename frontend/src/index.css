@@ -1,0 +1,112 @@
+@import url('https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap');
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  height: 100%;
+}
+
+body {
+  font-family: 'Noto Sans KR', system-ui, sans-serif;
+  color: #4a3527;
+  background: #fbf3e7;
+}
+
+a {
+  color: #9b6fd1;
+}
+a:hover {
+  color: #7f52b8;
+}
+
+@keyframes dc-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+/* Idle wandering: character paces a little near its desk instead of sitting frozen. */
+@keyframes dc-wander {
+  0% {
+    transform: translate(0, 0) scaleX(1);
+  }
+  12% {
+    transform: translate(9px, -2px) scaleX(1);
+  }
+  25% {
+    transform: translate(14px, 0) scaleX(1);
+  }
+  38% {
+    transform: translate(9px, -2px) scaleX(-1);
+  }
+  50% {
+    transform: translate(0, 0) scaleX(-1);
+  }
+  62% {
+    transform: translate(-9px, -2px) scaleX(-1);
+  }
+  75% {
+    transform: translate(-14px, 0) scaleX(1);
+  }
+  88% {
+    transform: translate(-9px, -2px) scaleX(1);
+  }
+  100% {
+    transform: translate(0, 0) scaleX(1);
+  }
+}
+
+@keyframes dc-footstep {
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: scaleX(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scaleX(0.7);
+  }
+}
+
+@keyframes dc-bob-fast {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  45% {
+    transform: translateY(-2px) rotate(-1.2deg);
+  }
+  55% {
+    transform: translateY(-2px) rotate(1.2deg);
+  }
+}
+
+@keyframes dc-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+@keyframes dc-tickerIn {
+  0% {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

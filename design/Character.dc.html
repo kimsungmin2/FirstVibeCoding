@@ -1,0 +1,76 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+  .dc-sprite-wrap{ display:inline-block; }
+  @keyframes dc-bob { 0%,100%{ transform: translateY(0);} 50%{ transform: translateY(-3px);} }
+  @keyframes dc-bob-fast { 0%,100%{ transform: translateY(0) rotate(0deg);} 45%{ transform: translateY(-2px) rotate(-1.2deg);} 55%{ transform: translateY(-2px) rotate(1.2deg);} }
+</style>
+</helmet>
+<div class="dc-sprite-wrap" style="{{wrapStyle}}">
+  <div style="{{pixelStyle}}"></div>
+</div>
+</x-dc>
+<script data-dc-script data-props='{
+  "hairColor": {"editor":"color","default":"#4a3527"},
+  "shirtColor": {"editor":"color","default":"#7fb3d5"},
+  "skinColor": {"editor":"color","default":"#f4c9a0"},
+  "pixelSize": {"editor":"int","default":4,"min":2,"max":10},
+  "bobDelay": {"editor":"float","default":0,"min":0,"max":3,"step":0.1},
+  "working": {"editor":"boolean","default":true}
+}'>
+class Component extends DCLogic {
+  renderVals() {
+    var rows = [
+      "...OHHHHO...",
+      "..OHHHHHHO..",
+      ".OHHSSSSHHO.",
+      "OHHSSSSSSHHO",
+      "OHSSSSSSSSHO",
+      "OHSSESSESSHO",
+      "OHSSSSSSSSHO",
+      "OHSSOOOOSSHO",
+      ".OSSSSSSSSO.",
+      "..OOOOOOOO..",
+      ".OCCCCCCCCO.",
+      "OCCCCCCCCCCO",
+      "OCCCCCCCCCCO",
+      "OOOOOOOOOOOO"
+    ];
+    var outline = "#3a2a20";
+    var eye = "#2b2320";
+    var hair = this.props.hairColor ?? "#4a3527";
+    var shirt = this.props.shirtColor ?? "#7fb3d5";
+    var skin = this.props.skinColor ?? "#f4c9a0";
+    var px = this.props.pixelSize ?? 4;
+    var colorOf = { O: outline, H: hair, S: skin, C: shirt, E: eye };
+    var shadows = [];
+    var cols = rows[0].length;
+    for (var r = 0; r < rows.length; r++) {
+      var row = rows[r];
+      for (var c = 0; c < row.length; c++) {
+        var ch = row[c];
+        if (ch === '.') continue;
+        var col = colorOf[ch];
+        shadows.push((c*px) + "px " + (r*px) + "px 0 " + col);
+      }
+    }
+    var width = cols * px;
+    var height = rows.length * px;
+    var delay = this.props.bobDelay ?? 0;
+    var anim = this.props.working ? "dc-bob-fast" : "dc-bob";
+    var dur = this.props.working ? (1.3 + delay*0.1) : (2.2 + delay*0.1);
+    var wrapStyle = "width:" + width + "px; height:" + height + "px; animation:" + anim + " " + dur + "s ease-in-out infinite; animation-delay:" + delay + "s;";
+    var pixelStyle = "width:" + px + "px; height:" + px + "px; background:transparent; box-shadow:" + shadows.join(",") + ";";
+    return { wrapStyle: wrapStyle, pixelStyle: pixelStyle };
+  }
+}
+</script>
+</body>
+</html>
